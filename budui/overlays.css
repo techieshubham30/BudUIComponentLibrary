@@ -1,0 +1,194 @@
+.bu-dialog {
+  box-sizing: border-box;
+  inline-size: min(32rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--bu-line, #e2e8f0);
+  border-radius: var(--bu-radius, 0.75rem);
+  background: var(--bu-surface, #fff);
+  color: var(--bu-text, #162235);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 25%);
+  font-family: var(--bu-font, system-ui, sans-serif);
+}
+
+.bu-dialog::backdrop {
+  background: rgb(10 19 34 / 60%);
+  backdrop-filter: blur(3px);
+}
+
+.bu-dialog[open] {
+  animation: bu-overlay-enter 160ms ease-out;
+}
+
+.bu-dialog__content {
+  padding: clamp(1rem, 4vw, 1.75rem);
+}
+
+.bu-dialog__content > :first-child {
+  margin-block-start: 0;
+}
+
+.bu-dialog__content > :last-child {
+  margin-block-end: 0;
+}
+
+.bu-dialog__actions,
+.bu-dialog__actions form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.bu-dialog__actions {
+  margin-block-start: 1.5rem;
+}
+
+.bu-toast-viewport {
+  position: fixed;
+  z-index: 1000;
+  inset-inline-end: 0.75rem;
+  inset-block-end: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  box-sizing: border-box;
+  inline-size: min(25.5rem, calc(100% - 1.5rem));
+  max-block-size: calc(100vh - 1.5rem);
+  max-block-size: calc(100dvh - 2rem);
+  padding: 0.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--bu-font, system-ui, sans-serif);
+  pointer-events: none;
+}
+
+.bu-toast-viewport:empty {
+  visibility: hidden;
+}
+
+.bu-toast {
+  --bu-toast-tone: var(--bu-accent, #245bc7);
+
+  display: grid;
+  flex: none;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  border: 1px solid var(--bu-line, #e2e8f0);
+  border-inline-start: 3px solid var(--bu-toast-tone);
+  border-radius: var(--bu-radius, 0.75rem);
+  background: var(--bu-surface, #fff);
+  color: var(--bu-text, #162235);
+  box-shadow: 0 10px 24px rgb(10 19 34 / 14%);
+  pointer-events: auto;
+  animation: bu-overlay-enter 160ms ease-out;
+}
+
+.bu-toast[data-variant="neutral"] {
+  --bu-toast-tone: var(--bu-muted, #4c596d);
+}
+
+.bu-toast[data-variant="success"] {
+  --bu-toast-tone: var(--bu-success, #126b48);
+}
+
+.bu-toast[data-variant="warning"] {
+  --bu-toast-tone: var(--bu-warning, #8c4f09);
+}
+
+.bu-toast[data-variant="danger"] {
+  --bu-toast-tone: var(--bu-danger, #b5273d);
+}
+
+.bu-toast__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--bu-soft, #edf2f7);
+  color: var(--bu-toast-tone);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bu-toast__body {
+  overflow-wrap: anywhere;
+}
+
+.bu-toast__title {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.bu-toast__description {
+  margin-block-start: 0.125rem;
+  color: var(--bu-muted, #4c596d);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.bu-toast__dismiss,
+.bu-toast__action {
+  min-block-size: 1.75rem;
+  padding: 0.125rem 0.375rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--bu-muted, #4c596d);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bu-toast__dismiss {
+  min-inline-size: 1.75rem;
+  margin: -0.125rem;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.bu-toast__action {
+  margin-block-start: 0.375rem;
+  color: var(--bu-accent, #245bc7);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.bu-toast__dismiss:hover,
+.bu-toast__action:hover {
+  background: var(--bu-soft, #edf2f7);
+}
+
+.bu-toast__dismiss:focus-visible,
+.bu-toast__action:focus-visible {
+  outline: 2px solid var(--bu-focus, #245bc7);
+  outline-offset: 2px;
+}
+
+.bu-toast-announcer {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes bu-overlay-enter {
+  from { opacity: 0; translate: 0 0.375rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bu-dialog[open],
+  .bu-toast {
+    animation: none;
+  }
+}

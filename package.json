@@ -1,0 +1,34 @@
+{
+  "name": "budui-components",
+  "version": "2.0.0",
+  "description": "Themeable CSS and accessible, framework-agnostic UI components",
+  "type": "module",
+  "main": "./budui/index.js",
+  "types": "./budui/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./budui/index.d.ts",
+      "default": "./budui/index.js"
+    },
+    "./styles.css": "./budui/budui.css",
+    "./tokens.css": "./budui/tokens.css"
+  },
+  "files": [
+    "budui/"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "test": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/techieshubham30/BudUIComponentLibrary.git"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.65.1"
+  }
+}

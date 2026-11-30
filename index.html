@@ -1,109 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
-    <link rel="stylesheet" href="/css/budui.css">
-    <title>Bud UI | Home</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BudUI is a framework-agnostic component library with design tokens and accessible, interactive components.">
+  <title>BudUI · Component Library</title>
+  <link rel="icon" type="image/png" href="./docs/favicon.png">
+  <link rel="stylesheet" href="./budui/budui.css">
+  <link rel="stylesheet" href="./docs/site.css">
+  <script src="./docs/theme-init.js"></script>
+  <script type="module" src="./docs/site.js"></script>
 </head>
 <body>
-    <header class="header">
-        <nav class="nav-bar">
-            <div class="nav-left">
-                <div class="nav-brand">
-                    <span class="brand-title">Bud UI</span>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="BudUI home"><span class="brand-mark" aria-hidden="true"></span><span>BudUI</span></a>
+    <div class="header-tools">
+      <button type="button" class="bu-button search-trigger" data-variant="secondary" data-bu-dialog-open="docs-search" aria-label="Search docs"><span class="search-icon" aria-hidden="true"></span><span>Search docs</span><kbd>Ctrl K</kbd></button>
+      <label class="theme-picker"><span class="bu-sr-only">Color theme</span>
+        <select id="theme-select"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+      <a class="header-link" href="https://github.com/techieshubham30/BudUIComponentLibrary">GitHub</a>
+    </div>
+  </header>
+
+  <div class="site-layout">
+    <aside class="sidebar">
+      <nav id="sidebar-nav" aria-label="Documentation"></nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1">
+      <div class="content">
+        <section id="overview" aria-labelledby="overview-title" tabindex="-1">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="hero-tag"><span class="hero-tag-mark" aria-hidden="true"></span> Component library</p>
+              <h1 id="overview-title">Build better<br> interfaces.</h1>
+              <p class="hero-description">Reusable styles and accessible interactions for the interfaces you build every day.</p>
+              <div class="bu-cluster hero-actions">
+                <a class="bu-button" data-size="lg" href="#installation">Get started</a>
+                <a class="bu-button" data-size="lg" data-variant="secondary" href="#components">Browse components</a>
+              </div>
+            </div>
+            <div class="hero-preview">
+              <div class="project-card">
+                <div class="preview-header">
+                  <div><span class="preview-label">Workspace</span><h2>Project settings</h2></div>
+                  <span class="bu-badge" data-tone="success">● Active</span>
                 </div>
-
-            </div>
-            <div class="nav-right">
-                <ul class="list-non-bulit list">
-                    <li class="list-item link-active">
-                        <a href="#" class="nav-link">Home</a>
-                    </li>
-                    <li class="list-item">
-                        <a href="/Components/Avatar/avatar.html" class="nav-link">Docs</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </nav>
-    </header>
-
-    <main class="main-content">
-
-        <div class="container">
-
-            <div class="text-container">
-                <h1 class="title">Build Your UI Faster</h1>
-                <p class="title-body">
-                    A lightweight CSS framework which helps you to build interfaces by various component available at one click.
-                </p>
-    
-                <div class="btn-group">
-                    <a href="#" class="btn-primary btn">Installation</a>
-                    <a href="/Components/Avatar/avatar.html" class="btn-secondary btn">Documentation</a>
+                <div data-bu-tabs class="preview-tabs">
+                  <div data-bu-tablist aria-label="Project settings">
+                    <button type="button" data-bu-tab="general">General</button>
+                    <button type="button" data-bu-tab="notifications">Notifications</button>
+                  </div>
+                  <div data-bu-panel="general">
+                    <div class="preview-row">
+                      <span class="bu-avatar" aria-hidden="true">P</span>
+                      <div><strong>Public project</strong><small>Visible to your workspace</small></div>
+                      <label class="bu-switch"><input type="checkbox" role="switch" aria-label="Public project" checked></label>
+                    </div>
+                  </div>
+                  <div data-bu-panel="notifications">
+                    <div class="preview-row">
+                      <span class="bu-avatar" aria-hidden="true">N</span>
+                      <div><strong>Email updates</strong><small>Activity in your workspace</small></div>
+                      <label class="bu-switch"><input type="checkbox" role="switch" aria-label="Email updates" checked></label>
+                    </div>
+                  </div>
                 </div>
+                <div class="preview-footer"><button type="button" class="bu-button" data-size="sm" id="save-preview">Save changes</button></div>
+              </div>
             </div>
-
-            <div class="home-image">
-                <img src="/images/undraw_design_components_9vy6.svg">
-            </div>
-        </div>
-
-        <div class="container">
-          <div class="text-container">
-              <h2 class="title">Installation</h2>
-              <p class="title-body">
-                Copy and paste the code in the head tag of your html document.
-                So that you can style your components by just adding class names to your html elements.
-              </p>
           </div>
-
-          <div class="code-container">
-            <iframe
-            src="https://carbon.now.sh/embed/q1fRiKaNbx2zUZBDQm5z"
-            style="border:0; transform: scale(1); overflow:hidden;"
-            sandbox="allow-scripts allow-same-origin">
-          </iframe>
+          <div class="overview-attributes">
+            <span><b aria-hidden="true">◇</b> Framework agnostic</span><span><b aria-hidden="true">⌘</b> Keyboard friendly</span><span><b aria-hidden="true">◐</b> Themeable by design</span>
           </div>
-        </div>
+        </section>
+
+        <section id="components" class="docs-section catalog" aria-labelledby="catalog-title">
+          <div class="section-heading"><h2 id="catalog-title">Explore components</h2><p>Try the live examples and copy the markup into your project.</p></div>
+          <div class="catalog-grid" id="catalog-grid"></div>
+        </section>
+
+        <div id="reference"></div>
+        <footer class="site-footer"><a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span><span>BudUI</span></a><a href="https://github.com/techieshubham30/BudUIComponentLibrary">Source on GitHub</a></footer>
+      </div>
     </main>
-   
-    <footer class="footer">
-        <div class="footer-header">
-            Made by Shubham Singh
-        </div>
-        <ul class="social-icons">
-            <li class="footer-list-item">
-                <a href="https://github.com/techieshubham30" class="github-link">
-                    <i class="fab fa-github fa-lg"></i>
-                </a>
+  </div>
 
-            </li>
-            <li class="footer-list-item">
-                <a href="https://twitter.com/shubhamsingh088" class="twitter">
-                    <i class="fab fa-twitter fa-lg"></i>
-                </a>
-
-            </li>
-            <li class="footer-list-item">
-            <a href="https://www.linkedin.com/in/techieshubham/" class="linkedin-link">
-                <i class="fab fa-linkedin-in fa-lg"></i>
-            </a>
-            </li>
-        </ul>
-        <div class="footer-copy">
-            © 2022 Bud UI Designs
-        </div>
-    </footer>
-
-    <script src="/Docsite-js/navigation.js"></script>
-    
+  <dialog id="docs-search" class="bu-dialog search-dialog" aria-labelledby="search-title" data-bu-dialog-backdrop>
+    <div class="bu-dialog__content">
+      <div class="search-heading"><h2 id="search-title">Search documentation</h2><form method="dialog"><button class="bu-button" type="submit" data-variant="ghost" aria-label="Close search">×</button></form></div>
+      <label class="bu-sr-only" for="docs-query">Search documentation</label>
+      <input class="bu-input" id="docs-query" type="search" placeholder="Search for a component…" autocomplete="off" autofocus>
+      <p id="search-status" class="bu-sr-only" role="status"></p>
+      <ul id="search-results" class="search-results"></ul>
+    </div>
+  </dialog>
 </body>
 </html>

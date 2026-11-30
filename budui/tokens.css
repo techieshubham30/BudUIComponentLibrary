@@ -1,0 +1,70 @@
+@layer budui.tokens {
+  :root, [data-bu-theme] {
+    color-scheme: light;
+    --bu-surface: #fff;
+    --bu-canvas: #f8f8fc;
+    --bu-soft: #f3f0ff;
+    --bu-text: #211b35;
+    --bu-muted: #625c73;
+    --bu-line: #e3dfee;
+    --bu-border: #a39bb4;
+    --bu-accent: #6037d5;
+    --bu-accent-hover: #4c27b7;
+    --bu-on-accent: #fff;
+    --bu-focus: #7047eb;
+    --bu-success: #13634a;
+    --bu-success-bg: #eaf8f0;
+    --bu-warning: #7c450b;
+    --bu-warning-bg: #fff3de;
+    --bu-danger: #a32447;
+    --bu-danger-bg: #fff0f3;
+    --bu-radius: .625rem;
+    --bu-radius-lg: 1rem;
+    --bu-font: "Inter", system-ui, sans-serif;
+    --bu-font-mono: "SFMono-Regular", Consolas, monospace;
+    --bu-shadow: 0 .7rem 2rem rgba(30, 19, 65, .12);
+  }
+
+  :root, [data-bu-theme="system"] {
+    --bu-system-surface: light-dark(#fff, #211b31);
+    --bu-system-canvas: light-dark(#f8f8fc, #171321);
+    --bu-system-soft: light-dark(#f3f0ff, #31264a);
+    --bu-system-text: light-dark(#211b35, #f3edf9);
+    --bu-system-muted: light-dark(#625c73, #c1b8d0);
+    --bu-system-line: light-dark(#e3dfee, #40374e);
+    --bu-system-border: light-dark(#a39bb4, #8f84a5);
+    --bu-system-accent: light-dark(#6037d5, #bca6ff);
+    --bu-system-accent-hover: light-dark(#4c27b7, #d1c0ff);
+    --bu-system-on-accent: light-dark(#fff, #241545);
+    --bu-system-focus: light-dark(#7047eb, #bca6ff);
+    --bu-system-success: light-dark(#13634a, #98e2bd);
+    --bu-system-success-bg: light-dark(#eaf8f0, #1c3930);
+    --bu-system-warning: light-dark(#7c450b, #ffd28c);
+    --bu-system-warning-bg: light-dark(#fff3de, #43311e);
+    --bu-system-danger: light-dark(#a32447, #ff9eb8);
+    --bu-system-danger-bg: light-dark(#fff0f3, #482837);
+  }
+
+  :root:not([data-bu-theme]), [data-bu-theme="system"], [data-bu-theme="dark"] {
+    color-scheme: light dark;
+    --bu-surface: var(--bu-system-surface);
+    --bu-canvas: var(--bu-system-canvas);
+    --bu-soft: var(--bu-system-soft);
+    --bu-text: var(--bu-system-text);
+    --bu-muted: var(--bu-system-muted);
+    --bu-line: var(--bu-system-line);
+    --bu-border: var(--bu-system-border);
+    --bu-accent: var(--bu-system-accent);
+    --bu-accent-hover: var(--bu-system-accent-hover);
+    --bu-on-accent: var(--bu-system-on-accent);
+    --bu-focus: var(--bu-system-focus);
+    --bu-success: var(--bu-system-success);
+    --bu-success-bg: var(--bu-system-success-bg);
+    --bu-warning: var(--bu-system-warning);
+    --bu-warning-bg: var(--bu-system-warning-bg);
+    --bu-danger: var(--bu-system-danger);
+    --bu-danger-bg: var(--bu-system-danger-bg);
+  }
+
+  [data-bu-theme="dark"] { color-scheme: dark; }
+}
